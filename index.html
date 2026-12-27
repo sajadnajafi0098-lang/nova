@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-pal="aqua">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nova</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#03080b">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' aria-hidden='true'><rect width='48' height='48' rx='12' fill='%2306151c'/><path d='M10 14L18 8V34L10 40Z' fill='%2322d3c5'/><path d='M18 8L38 34V40L30 40L18 24Z' fill='%231178e0'/><path d='M30 14L38 8V34L30 40Z' fill='%236ff5e4'/><path d='M10 40L18 34V40Z' fill='%230b7f78'/><path d='M30 14L38 8H30Z' fill='%230b5fae'/></svg>">
+<meta name="claude:search" content="نمونه‌ی ظاهری برنامه‌ی Nova برای طراحی بسته‌بندی و آماده‌سازی چاپ. منوی موکاپ، طراحی و مشاور، جستجو و حالت شب و روز. A Persian packaging design app prototype.">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fff;--card:#f7efe6;--ink:#2c1a47;--mute:#776689;--v:#7b3fe4;--p:#ec5fa8;--g1:#efe3ff;--g2:#ffe1ef;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171022;--card:#251b35;--ink:#f6eee6;--mute:#b6a6c8;--g1:#321d5c;--g2:#4a1c38;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171022;--card:#251b35;--ink:#f6eee6;--mute:#b6a6c8;--g1:#321d5c;--g2:#4a1c38;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 Vazirmatn,Tahoma,sans-serif;min-height:100vh}
+#glow{position:fixed;inset:0;background:linear-gradient(160deg,var(--g1),transparent 55%,var(--g2));opacity:0;pointer-events:none;z-index:-1}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:10px 16px;z-index:5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.wrap{max-width:560px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;gap:8px;align-items:center;font-size:24px;font-weight:800}
+input,select,button{font:inherit;color:var(--ink);border:1px solid #7b3fe455;border-radius:12px;padding:8px 12px;background:var(--bg);width:100%}
+button{cursor:pointer}
+.main{background:linear-gradient(90deg,var(--v),var(--p));color:#fff;border:0;font-weight:600}
+.top button{width:auto}
+#q{margin-top:8px;background:var(--card)}
+nav{display:flex;gap:6px;margin-top:8px}
+nav button{border:0;background:var(--card);padding:6px}
+nav button[aria-current="true"]{background:var(--v);color:#fff}
+main{padding:12px 16px 40px}
+section{display:none}section.on{display:block}
+h1{font-size:26px;line-height:1.5;margin:8px 0}
+p{color:var(--mute)}
+.box{background:var(--card);border-radius:20px;padding:16px;margin:12px 0;display:grid;gap:10px}
+.box h2{margin:0;font-size:18px}.box p{margin:0}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+img{max-width:100%;border-radius:12px}
+#chat{display:grid;gap:8px}
+.m{padding:8px 14px;border-radius:14px;background:var(--card);justify-self:end}
+.m.me{background:var(--v);color:#fff;justify-self:start}
+.swatch{height:120px;border-radius:12px;display:grid;place-items:center;border:2px dashed var(--v);text-align:center}
+
+:root[data-pal="aqua"]{--v:#08758a;--p:#1389a8;--card:#eaf7fa;--ink:#08343f;--mute:#4d737c;--g1:#d6f3f8;--g2:#c8f1ea;--bg:#fff}
+@media (prefers-color-scheme:dark){:root[data-pal="aqua"]:not([data-theme="light"]){--bg:#061c22;--card:#0d2d36;--ink:#e6f8fa;--mute:#9cc3ca;--g1:#0c3f4c;--g2:#0b453f}}
+:root[data-pal="aqua"][data-theme="dark"]{--bg:#061c22;--card:#0d2d36;--ink:#e6f8fa;--mute:#9cc3ca;--g1:#0c3f4c;--g2:#0b453f}
+
+nav{position:fixed;bottom:0;inset-inline:0;margin:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:var(--bg);box-shadow:0 -6px 24px #0a506022;z-index:6;justify-content:center}
+nav button{max-width:130px;background:transparent}
+main{padding-bottom:110px}
+.hero{position:relative;overflow:hidden;border-radius:28px 28px 80px 28px;padding:22px;background:linear-gradient(135deg,var(--v),var(--p));color:#fff;min-height:230px}
+.hero h1{max-width:12em;margin:0}.hero p{color:#fff;margin:4px 0}
+.hero svg{display:block;margin:6px auto -12px 0;width:150px}
+#cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.tile{width:100%;text-align:start;border:1px solid #1389a833;background:var(--card);border-radius:24px;padding:16px;display:grid;gap:4px;align-content:start}
+.tile b{font-size:17px}.tile small{color:var(--mute)}
+.tile svg{width:46px;height:46px;fill:none;stroke:var(--v);stroke-width:2;stroke-linejoin:round;margin-bottom:8px}
+.tile.wide{grid-column:1/-1;background:linear-gradient(120deg,var(--g1),var(--g2))}
+.plan{border-inline-start:4px solid var(--v);padding:4px 14px}
+
+:root:root:root{--bg:#03080b;--card:#0a161c;--ink:#eafcff;--mute:#93b4bd;--v:#0b7fa8;--p:#0e8f88;--g1:#062f42;--g2:#05332f;color-scheme:dark}
+.tile,.box,.plan,.info{background:linear-gradient(#0c1a21,#071015) padding-box,linear-gradient(135deg,#22d3c5,#1596e655 40%,#0a1d26 70%,#22d3c588) border-box;border:1px solid transparent;border-radius:24px;box-shadow:0 12px 32px #0008,0 0 24px #1596e61a}
+.tile.wide{background:linear-gradient(120deg,#08303f,#063430) padding-box,linear-gradient(135deg,#22d3c5,#1596e6) border-box}
+.tile svg{stroke:#22d3c5}
+.info,.plan{padding:20px;margin:16px 0;border-inline-start-width:1px}
+h2.sec{margin:40px 0 4px;font-size:22px}
+.price{font-size:20px;font-weight:800;color:#22d3c5}
+.hero{border-radius:24px}
+
+.top{justify-content:center}
+header .logo{direction:ltr;gap:14px;font-size:34px;letter-spacing:2px;padding:10px 34px;border:2px solid transparent;border-radius:22px;background:linear-gradient(#071219,#071219) padding-box,linear-gradient(120deg,#6ff5e4,#1178e0 50%,#22d3c5) border-box;box-shadow:0 0 28px #1596e63a}
+header .logo svg{width:52px;height:52px}
+.left{text-align:center;margin:0}
+
+header .logo{flex-direction:column;gap:2px;margin:auto;padding:4px;border:0;background:none;box-shadow:none;border-radius:0}
+header .logo svg{width:72px;height:72px}
+header{position:static;background:transparent}
+</style>
+</head>
+<body>
+<div id="glow"></div>
+<header><div class="wrap">
+ <div class="top">
+  <div class="logo"><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#06151c"/><path d="M10 14L18 8V34L10 40Z" fill="#22d3c5"/><path d="M18 8L38 34V40L30 40L18 24Z" fill="#1178e0"/><path d="M30 14L38 8V34L30 40Z" fill="#6ff5e4"/><path d="M10 40L18 34V40Z" fill="#0b7f78"/><path d="M30 14L38 8H30Z" fill="#0b5fae"/></svg>Nova</div>
+  
+ </div>
+ 
+ <nav id="nav"><button data-t="home">خانه</button><button data-t="mock">موکاپ</button><button data-t="design">طراحی</button><button data-t="bot">مشاور</button></nav>
+</div></header>
+<main class="wrap">
+ <section id="home">
+<p id="left" class="left"></p>
+<div id="cards"><button class="tile box-k wide" data-t="mock" data-k="موکاپ لایه باز ایلاستریتور عکس چاپ"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 42 15 24 24 6 15zM6 24l18 9 18-9M6 33l18 9 18-9"/></svg><b>موکاپ به فایل لایه‌باز</b><small>از عکس کار تا فایل چاپ</small></button><button class="tile box-k " data-t="design" data-k="طراحی بسته بندی جعبه پاکت لیبل"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 41 14v20L24 43 7 34V14zM7 14l17 9 17-9M24 23v20"/></svg><b>استودیوی طراحی</b><small>جعبه، پاکت، لیبل</small></button><button class="tile box-k " data-t="bot" data-k="مشاور چت چاپ کاغذ مقوا"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 9h34v24H21l-10 8v-8H7zM15 18h18M15 25h11"/></svg><b>مشاور چاپ</b><small>جنس، رنگ و چاپ</small></button></div>
+<h2 class="sec">Nova چه کار می‌کند؟</h2><p>امکاناتی که برای نسخه‌ی کامل در نظر گرفته شده است.</p><div class="info"><h2>فایل چاپ از روی موکاپ</h2><p>عکس کار و ابعاد را می‌دهید. هوش مصنوعی اجزای طرح را تشخیص می‌دهد و فایل لایه‌لایه‌ی قابل ویرایش می‌سازد تا پیش از چاپ بررسی و اصلاحش کنید.</p></div><div class="info"><h2>طراح بسته‌بندی</h2><p>نوع بسته و نام برند را انتخاب می‌کنید و طرح پیشنهادی می‌گیرید؛ برای جعبه، پاکت، لیبل، ساک دستی و پاوچ.</p></div><div class="info"><h2>مشاور چاپ</h2><p>درباره‌ی جنس مقوا، روش چاپ، رنگ، روکش و اشتباه‌های رایج پیش از چاپ سؤال می‌کنید.</p></div><h2 class="sec">خرید اشتراک</h2><p>۱۰ استفاده‌ی اول رایگان است.</p><div class="plan"><b>اشتراک ماهانه</b><p>دسترسی به همه‌ی ابزارها برای یک ماه</p><div class="price">قیمت به‌زودی</div><button class="main buy">خرید اشتراک ماهانه</button></div><div class="plan"><b>اشتراک سالانه</b><p>دسترسی به همه‌ی ابزارها برای یک سال</p><div class="price">قیمت به‌زودی</div><button class="main buy">خرید اشتراک سالانه</button></div><p id="buymsg" role="status"></p>
+
+</section>
+ <section id="mock"><div class="box">
+  <h2>موکاپ به فایل لایه‌باز</h2>
+  <input type="file" id="file" accept="image/*"><img id="prev" alt="" hidden>
+  <div class="row"><input type="number" placeholder="طول mm"><input type="number" placeholder="عرض mm"><input type="number" placeholder="ارتفاع mm"></div>
+  <button class="main" data-use="o1">ساخت فایل</button><p id="o1" role="status"></p>
+ </div></section>
+ <section id="design"><div class="box">
+  <h2>طراحی بسته‌بندی</h2>
+  <select id="type"><option>جعبه</option><option>پاکت</option><option>لیبل</option><option>ساک دستی</option><option>پاوچ</option></select>
+  <input id="brand" placeholder="نام برند">
+  <div class="swatch" id="sw">پیش‌نمایش</div>
+  <button class="main" data-use="o2">ساخت طرح</button><p id="o2" role="status"></p>
+ </div></section>
+ <section id="bot"><div class="box">
+  <h2>مشاور چاپ و بسته‌بندی</h2>
+  <div id="chat"><div class="m">سؤالتان را بنویسید. این نسخه فقط پاسخ نمونه دارد.</div></div>
+  <input id="msg" placeholder="مثلاً: برای جعبه چه مقوایی خوب است؟">
+  <button class="main" id="send">ارسال</button>
+ </div></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const fa=n=>n.toLocaleString('fa-IR');
+let used=0;try{used=+localStorage.getItem('nova')||0}catch(e){}
+function count(){$('#left').textContent='استفاده‌ی رایگان باقی‌مانده: '+fa(Math.max(0,10-used))}
+function use(){if(used>=10)return false;used++;try{localStorage.setItem('nova',used)}catch(e){}count();return true}
+function show(t){all('section').forEach(s=>s.classList.toggle('on',s.id===t));all('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.t===t));scrollTo(0,0)}
+all('[data-t]').forEach(b=>b.onclick=()=>show(b.dataset.t));
+addEventListener('scroll',()=>$('#glow').style.opacity=Math.min(scrollY/150,1));
+$('#file').onchange=e=>{const f=e.target.files[0];if(f){$('#prev').src=URL.createObjectURL(f);$('#prev').hidden=false}};
+all('[data-use]').forEach(b=>b.onclick=()=>{const o=$('#'+b.dataset.use);
+ if(b.dataset.use==='o1'&&!$('#file').files[0]){o.textContent='اول یک عکس انتخاب کنید.';return}
+ if(!use()){o.textContent='۱۰ استفاده‌ی رایگان تمام شد. برای ادامه اشتراک لازم است.';return}
+ if(b.dataset.use==='o2')$('#sw').textContent=$('#type').value+' — '+($('#brand').value||'برند شما');
+ o.textContent='این نمایشی است؛ هوش مصنوعی هنوز وصل نشده و فایلی ساخته نمی‌شود.'});
+function send(){const v=$('#msg').value.trim();if(!v)return;const add=(t,c)=>{const d=document.createElement('div');d.className='m '+c;d.textContent=t;$('#chat').append(d)};add(v,'me');add(use()?'پاسخ نمونه: بعد از وصل شدن هوش مصنوعی، مشاوره‌ی واقعی اینجا می‌آید.':'۱۰ استفاده‌ی رایگان تمام شد.','');$('#msg').value=''}
+$('#send').onclick=send;$('#msg').onkeydown=e=>{if(e.key==='Enter')send()};
+all('.buy').forEach(b=>b.onclick=()=>$('#buymsg').textContent='پرداخت هنوز وصل نشده است و مبلغی دریافت نمی‌شود.');
+count();show('home');
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
